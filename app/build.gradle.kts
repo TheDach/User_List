@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.dagger.hilt.android")
 }
 
 android {
@@ -54,6 +55,13 @@ dependencies {
 
     // SwipeRefreshLayout
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
+
+    // Dagger Hilt
+    implementation("com.google.dagger:hilt-android:2.57.1")
+    implementation("androidx.hilt:hilt-navigation-fragment:1.2.0")
+    annotationProcessor("com.google.dagger:hilt-android-compiler:2.57.1")
+    annotationProcessor("androidx.hilt:hilt-compiler:1.2.0")
+
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)

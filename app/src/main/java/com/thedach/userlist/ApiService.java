@@ -1,5 +1,7 @@
 package com.thedach.userlist;
 
+import com.thedach.userlist.pojo.User;
+
 import java.util.List;
 
 import io.reactivex.rxjava3.core.Single;

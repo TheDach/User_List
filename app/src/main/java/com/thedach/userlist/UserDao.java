@@ -5,6 +5,8 @@ import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.Query;
 
+import com.thedach.userlist.pojo.User;
+
 import java.util.List;
 
 import io.reactivex.rxjava3.core.Completable;

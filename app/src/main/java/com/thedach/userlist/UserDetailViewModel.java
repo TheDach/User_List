@@ -5,12 +5,17 @@ import android.app.Application;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
-import androidx.room.Database;
 
+import com.thedach.userlist.pojo.User;
+
+import javax.inject.Inject;
+
+import dagger.hilt.android.lifecycle.HiltViewModel;
 import io.reactivex.rxjava3.disposables.CompositeDisposable;
 import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
+@HiltViewModel
 public class UserDetailViewModel extends AndroidViewModel {
 
     private static final String TAG = "UserDetailViewModel";
@@ -18,9 +23,10 @@ public class UserDetailViewModel extends AndroidViewModel {
     private final CompositeDisposable compositeDisposable = new CompositeDisposable();
     private final UserDao userDao;
 
-    public UserDetailViewModel(@NonNull Application application) {
+    @Inject
+    public UserDetailViewModel(@NonNull Application application, UserDao userDao) {
         super(application);
-        userDao = UserDatabase.getInstance(application).userDao();
+        this.userDao = userDao;
     }
 
     // Возвращаем пользователя из БД Если его нет будет null если нам вернуло пользователя, то устанавляем звезду

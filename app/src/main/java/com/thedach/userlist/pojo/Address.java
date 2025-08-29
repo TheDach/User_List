@@ -1,4 +1,4 @@
-package com.thedach.userlist;
+package com.thedach.userlist.pojo;
 
 import com.google.gson.annotations.SerializedName;
 

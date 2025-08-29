@@ -1,4 +1,4 @@
-package com.thedach.userlist;
+package com.thedach.userlist.pojo;
 
 import androidx.room.Embedded;
 import androidx.room.Entity;
