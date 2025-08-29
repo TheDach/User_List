@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">User List</string>
+    <string name="search_users_hint">Поиск пользователей...</string>
+    <string name="loading_data_textView">Загрузка данных...</string>
+    <string name="basic_info_label_textView">Основная \nинформация</string>
+    <string name="geo_info_label_textView">Адрес</string>
+    <string name="work_info_label_textView">Работа</string>
+    <string name="email_label_textView">Email</string>
+    <string name="phone_label_textView">Телефон</string>
+    <string name="street_label_textView">Улица</string>
+    <string name="city_label_textView">Город</string>
+    <string name="company_label_textView">Компания</string>
+    <string name="item_saved">Сохраненные</string>
+    <string name="back">back_to_home\n</string>
+</resources>

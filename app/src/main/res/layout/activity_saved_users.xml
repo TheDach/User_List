@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+
+    tools:context=".SavedUsersActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarSaved"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:layout_marginBottom="20dp"
+        android:background="@color/start_color_gradient"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+
+        app:navigationIcon="@drawable/left_arrow_back_svg"
+        app:title="Сохраненные"
+        app:titleTextAppearance="@style/BoldToolbarTitle"
+        app:titleTextColor="@color/white" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewSavedUsers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+
+        tools:listitem="@layout/user_item" />
+
+</LinearLayout>
