@@ -21,7 +21,7 @@ public class UserDetailViewModel extends AndroidViewModel {
     private static final String TAG = "UserDetailViewModel";
 
     private final CompositeDisposable compositeDisposable = new CompositeDisposable();
-    private final UserDao userDao;
+    private final UserDao userDao; // Создается с помощью Hilt
 
     @Inject
     public UserDetailViewModel(@NonNull Application application, UserDao userDao) {

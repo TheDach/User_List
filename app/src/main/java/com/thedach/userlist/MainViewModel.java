@@ -26,11 +26,13 @@ import io.reactivex.rxjava3.schedulers.Schedulers;
 public class MainViewModel extends AndroidViewModel {
 
     private static final String TAG = "MainViewModel";
+    private static final String ERROR_NO_NETWORK = "Нет подключения к интернету";
 
-    private final ApiService apiService;
+    private final ApiService apiService; // Создается с помощью Hilt
     private final CompositeDisposable compositeDisposable = new CompositeDisposable();
     private final MutableLiveData<List<User>> users = new MutableLiveData<>();
     private final MutableLiveData<Boolean> isLoading = new MutableLiveData<>();
+    private final MutableLiveData<String> errorMassage = new MutableLiveData<>();
 
     /// Объект ViewModel живет дольше чем активити, поэтому что бы не загружать
     /// данныее (вызвать loadUsers) снова и свнова при повороте телефона, закидываем в конструктор
@@ -38,7 +40,13 @@ public class MainViewModel extends AndroidViewModel {
     public MainViewModel(@NonNull Application application, ApiService apiService) {
         super(application);
         this.apiService = apiService;
-        loadUsers();
+
+        // Провекрка интернет подключения перед первой загрузкой
+        if (ErrorHandler.isNetworkAvailable(application)) {
+            loadUsers();
+        } else {
+            errorMassage.setValue(ERROR_NO_NETWORK);
+        }
     }
 
     public LiveData<List<User>> getUsers() {
@@ -50,8 +58,19 @@ public class MainViewModel extends AndroidViewModel {
         return isLoading;
     }
 
+    public LiveData<String> getErrorMassage() {
+        return errorMassage;
+    }
+
     // Загружаем весь список пользователей с API и кладем в MutableLiveData
     public void loadUsers() {
+
+        // когда пытаемся загрузить по новой,проверяем интернет
+        if (!ErrorHandler.isNetworkAvailable(getApplication())) {
+            errorMassage.setValue(ERROR_NO_NETWORK);
+            return;
+        }
+
         Disposable disposable = apiService.loadUsers()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
@@ -59,6 +78,7 @@ public class MainViewModel extends AndroidViewModel {
                     @Override
                     public void accept(Disposable disposable) throws Throwable {
                         isLoading.setValue(true);
+                        errorMassage.setValue(null);
                     }
                 })
                 .doAfterTerminate(new Action() {
@@ -86,7 +106,10 @@ public class MainViewModel extends AndroidViewModel {
                 }, new Consumer<Throwable>() {
                     @Override
                     public void accept(Throwable throwable) throws Throwable {
-                        Log.d(TAG, "ОШИБКА: " + throwable.toString());
+                        // Ошибки API
+                        Log.d(TAG, "API Error: " + throwable.toString());
+                        String errorMsg = ErrorHandler.getErrorMessage(throwable);
+                        errorMassage.setValue(errorMsg);
                     }
                 });
         compositeDisposable.add(disposable);

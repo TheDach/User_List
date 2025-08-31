@@ -8,6 +8,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -29,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = "MainActivity";
 
+    private TextView textViewError;
     private SwipeRefreshLayout swipeRefreshLayoutMain;
     private RecyclerView recyclerViewUsers;
     private FloatingActionButton floatingActionButtonRefresh;
@@ -71,6 +73,18 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        viewModel.getErrorMassage().observe(this, new Observer<String>() {
+            @Override
+            public void onChanged(String errorMassage) {
+                if (errorMassage != null) {
+                    textViewError.setText(errorMassage);
+                    textViewError.setVisibility(View.VISIBLE);
+                } else {
+                    textViewError.setVisibility(View.GONE);
+                }
+            }
+        });
+
         usersAdapter.setOnUserClickListener(new UsersAdapter.OnUserClickListener() {
             @Override
             public void onUserClick(User user) {
@@ -96,6 +110,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initViews() {
+        textViewError = findViewById(R.id.textViewError);
         swipeRefreshLayoutMain = findViewById(R.id.swipeRefreshLayoutMain);
         recyclerViewUsers = findViewById(R.id.recyclerViewUsers);
         floatingActionButtonRefresh = findViewById(R.id.floatingActionButtonRefresh);
